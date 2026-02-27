@@ -2,15 +2,55 @@ import 'package:new_app/models/expense.dart';
 import 'package:flutter/material.dart';
 
 class NewExpenses extends StatefulWidget {
-  const NewExpenses({super.key});
+  const NewExpenses({super.key, required this.onAddExpense});
+
+  final void Function(Expense expense) onAddExpense;
 
   @override
   State<NewExpenses> createState() => _NewExpensesState();
 }
 
 class _NewExpensesState extends State<NewExpenses> {
+  void submitExpensesDate() {
+    final enteredAmunte = double.tryParse(_amountsController.text);
+    final invieldAmunte = enteredAmunte == null || enteredAmunte <= 0;
+
+    if (_titleController.text.trim().isEmpty ||
+        invieldAmunte ||
+        _selectedDate == null) {
+      showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text('Invalid Input'),
+          content: Text(
+            'Please valid the title, amunte, date and category was entered ',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(ctx);
+              },
+              child: Text('Okay'),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+    widget.onAddExpense(
+      Expense(
+        title: _titleController.text,
+        amount: enteredAmunte,
+        dateTime: _selectedDate!,
+        category: _setCategory,
+      ),
+    );
+    Navigator.pop(context);
+  }
+
   final _titleController = TextEditingController();
   final _amountsController = TextEditingController();
+  Category _setCategory = Category.food;
   DateTime? _selectedDate;
   void _setAdate() async {
     final now = DateTime.now();
@@ -70,9 +110,29 @@ class _NewExpensesState extends State<NewExpenses> {
               ),
             ],
           ),
-
+          SizedBox(height: 12),
           Row(
             children: [
+              DropdownButton(
+                value: _setCategory,
+                items: Category.values
+                    .map(
+                      (category) => DropdownMenuItem(
+                        value: category,
+                        child: Text(category.name.toUpperCase()),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (value) {
+                  if (value == null) {
+                    return;
+                  }
+                  setState(() {
+                    _setCategory = value;
+                  });
+                },
+              ),
+              Spacer(),
               TextButton(
                 onPressed: () {
                   Navigator.pop(context);
@@ -80,10 +140,7 @@ class _NewExpensesState extends State<NewExpenses> {
                 child: Text('Cancle'),
               ),
               TextButton(
-                onPressed: () {
-                  print(_titleController.text);
-                  print(_amountsController.text);
-                },
+                onPressed: submitExpensesDate,
                 child: Text('Save Expenses'),
               ),
             ],
