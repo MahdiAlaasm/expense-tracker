@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:new_app/widgets/chart/chart_bar.dart';
 import 'package:new_app/widgets/expenses_liste/expenses_liste.dart';
 import 'package:new_app/models/expense.dart';
 import 'package:new_app/widgets/new_expenses.dart';
@@ -84,11 +85,12 @@ class _ExpensesState extends State<Expenses> {
 
     return Scaffold(
       appBar: AppBar(
+        title: Text('Flutter Expenses App'),
         actions: [IconButton(onPressed: _openAddbutton, icon: Icon(Icons.add))],
       ),
       body: Column(
         children: [
-          Text("Chart"),
+          Chart(expenses: _registeredExpenses),
           Expanded(child: mainContent),
         ],
       ),

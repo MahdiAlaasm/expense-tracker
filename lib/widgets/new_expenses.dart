@@ -80,6 +80,7 @@ class _NewExpensesState extends State<NewExpenses> {
       padding: EdgeInsetsGeometry.all(16),
       child: Column(
         children: [
+          SizedBox(height: 25),
           TextField(
             controller: _titleController,
             maxLength: 50,
@@ -110,7 +111,7 @@ class _NewExpensesState extends State<NewExpenses> {
               ),
             ],
           ),
-          SizedBox(height: 12),
+          SizedBox(height: 18),
           Row(
             children: [
               DropdownButton(
@@ -133,12 +134,13 @@ class _NewExpensesState extends State<NewExpenses> {
                 },
               ),
               Spacer(),
-              TextButton(
+              ElevatedButton(
                 onPressed: () {
                   Navigator.pop(context);
                 },
                 child: Text('Cancle'),
               ),
+              SizedBox(width: 10),
               TextButton(
                 onPressed: submitExpensesDate,
                 child: Text('Save Expenses'),
